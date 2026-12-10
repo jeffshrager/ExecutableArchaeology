@@ -89,6 +89,11 @@ on the Lisp IPL-V) is the best place to begin.
   generator), with the 1964 IPL-V manual. `CHANGES_FROM_UPSTREAM.md`
   lists every change to the interpreter and the programs it was checked
   against.
+* **`IPLisp/`**: a Lisp 1.5 written in IPL-V (2026), arguing that IPL-V is
+  in effect the machine language of an early list machine: Lisp lists are
+  IPL lists (CAR = J81, CDR = J60), property lists are description lists,
+  variables are push-down cells, and the pushdown list is H0. It runs on
+  the Lisp IPL-V. Start with `IPLisp/IPLisp_guide.md`.
 * **`KBEmacs/`**: a pointer to <https://github.com/jeffshrager/kbemacs>,
   the reanimation of MIT's KBEmacs (the Programmer's Apprentice's
   Knowledge-Based Editor), transcribed from the January 1985 listings

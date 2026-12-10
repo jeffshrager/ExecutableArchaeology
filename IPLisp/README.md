@@ -1,5 +1,7 @@
 # IPLisp: a Lisp 1.5 written in IPL-V
 
+See [`IPLisp_guide.md`](IPLisp_guide.md) for the full hacker's guide.
+
 IPLisp is a small Lisp 1.5 written in IPL-V. It runs on the Common Lisp
 IPL-V interpreter in `../IPL-V/iplv.lisp`. The point is that IPL-V
 (Newell, Shaw and Simon, 1956-64) is in effect the machine language of a
@@ -46,6 +48,8 @@ uppercased first. The output is a transcript: `* form`, then its value.
   the free atom list and the object list.
 - `prelude.lsp`: APPEND, REVERSE, MAPCAR, EQUAL, ASSOC, ... written in IPLisp.
 - `run.sh`, `runipl.sh`: run a Lisp program / any card deck.
+- `test.sh`: rerun the examples, rewriting `examples/*.out` (part of
+  `../IPL-V/tests/regress.py`).
 - `examples/`: programs and their transcripts.
 - `probes/`: small decks that pinned down IPL-V behavior the design relies on.
 
@@ -72,4 +76,6 @@ take the list first, as in Lisp 1.5.
 - **No garbage collection.** The Lisp IPL-V never reuses cells.
 - EQ compares two numbers by value (J114).
 
-Work in progress. A fuller guide is to come.
+**The full guide is [`IPLisp_guide.md`](IPLisp_guide.md)**: every mechanism with its IPL-V code, a
+walk-through of an evaluation, the reader and printer, how much dotted pairs
+would take, costs, the interpreter fixes, and how to extend IPLisp.

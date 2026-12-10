@@ -15,8 +15,8 @@ After any change, run `python3 IPL-V/tests/regress.py` (9 tests).
    It crashes when W30 = 0. Its regional characters are an LT-specific set
    (`*LT-Regional-Chars*`), so other programs' input can be misclassified. They should come from
    the deck's region cards. (Plan 2.6)
-2. **J182 (input data term)** always makes an alphanumeric term. Integer and octal targets, which
-   the manual specifies, are ignored. (Plan 2.7)
+2. **J182 (input data term)**: *integer targets fixed 2026-12-10 (IPLisp).* Octal targets are
+   still treated as alphanumeric. (Plan 2.7)
 
 **Robustness (plan step 3)**
 
@@ -106,3 +106,14 @@ After any change, run `python3 IPL-V/tests/regress.py` (9 tests).
   was never run). It is patched in `EPAM/IPL/make_run.py` and described in `EPAM/EPAM_II_model.md` §6.
 - **J63-J66 don't set H5.** The manual specifies none, and Beyer's library J65 preserves it.
   (`IPL-V/CHANGES_FROM_UPSTREAM.md`)
+
+## IPLisp (`IPLisp/`)
+
+See "Where IPL-V and Lisp part company" in `IPLisp/IPLisp_guide.md`. Open items:
+
+- No dotted pairs. They could be added with a companion cell per atom (the guide's "Dotted pairs"
+  section has the design).
+- An error does not unwind: the failed computation's variable bindings stay in effect.
+- An error in the middle of a form (e.g. a `.`) leaves the rest of the form to be read as new
+  forms, which gives follow-on errors.
+- SUBR argument counts are not checked.

@@ -16,6 +16,7 @@ is unchanged:
   yngve      ../../SimonYngve2/run.sh: faithful deck, and the same sentences
              as the IBM 1620 run
   yngve-clean  ../../SimonYngve2/run.sh clean
+  iplisp     ../../IPLisp/test.sh: the IPLisp examples' transcripts
 
 The reference ("golden") output is:
   - for the project programs, the output files committed in the project
@@ -59,6 +60,9 @@ PROJECTS = {
               ['yngve-lisp.out', 'printout.txt', 'sentences.txt']),
     'yngve-clean': ('SimonYngve2', ['sh', 'run.sh', 'clean'],
                     ['ysimon-clean.card', 'clean_sentences.txt']),
+    'iplisp': ('IPLisp', ['sh', 'test.sh'],
+               ['examples/%s.out' % e for e in ('arith', 'basics', 'dynamic', 'errors',
+                                                'meval', 'plist', 'prog', 'sharing')]),
 }
 SMALL = {  # name: [(deck in tests/, golden file, expected substring)]
     'ackermann': [('Acker.Ipl', 'acker.out', '|125 [VALUE OF N;]'),
@@ -74,7 +78,8 @@ SMALL = {  # name: [(deck in tests/, golden file, expected substring)]
     'fixes': [('fixprobe.card', 'fixprobe.out', [': F1 M1 ', ': F2 T ', ': F3 D1 '])],
 }
 LT_KNOWN = {'2.15'}   # documented in LogicTheorist/README.md
-ORDER = ['ackermann', 'jprobe', 'symbols', 'fixes', 'lt', 'hc', 'annexer', 'yngve', 'yngve-clean']
+ORDER = ['ackermann', 'jprobe', 'symbols', 'fixes', 'lt', 'hc', 'annexer', 'yngve', 'yngve-clean',
+         'iplisp']
 
 
 def norm(text):

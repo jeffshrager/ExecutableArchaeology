@@ -5,6 +5,7 @@
 - `../HeuristicCoder/`: Simon's Heuristic Coder (1961) and the RM-3588 annexer (1963)
 - `../LogicTheorist/`: Stefferud's 1963 Logic Theorist (dmoews deck)
 - `../SimonYngve2/`: Simon's 1962 IPL-V version of Yngve's sentence generator
+- `../IPLisp/`: a Lisp 1.5 written in IPL-V (2026)
 
 It reads 80-column IPL-V card decks directly, as well as the older `.liplv` S-expression format. `CHANGES_FROM_UPSTREAM.md` lists every change since IPL-V @ 792cb15. Each change is also marked in the source with `[Fixed: …]`, `[Added: …]` or `[Changed: …]`.
 
@@ -41,7 +42,8 @@ hc           PASS       3.7s
 annexer      PASS       3.4s
 yngve        PASS       2.9s
 yngve-clean  PASS       2.9s
-9 of 9 passed
+iplisp       PASS       7.2s
+10 of 10 passed
 ```
 
 | Name | What runs | Passes when |
@@ -55,6 +57,7 @@ yngve-clean  PASS       2.9s
 | `annexer` | `../HeuristicCoder/annexer/run.sh` | decks, `output.txt`, `memory.txt` unchanged |
 | `yngve` | `../SimonYngve2/run.sh` | outputs unchanged, and `sentences.txt` still equals the IBM 1620 run's |
 | `yngve-clean` | `../SimonYngve2/run.sh clean` | `ysimon-clean.card`, `clean_sentences.txt` unchanged |
+| `iplisp` | `../IPLisp/test.sh` | the IPLisp examples' transcripts `examples/*.out` unchanged |
 
 - **The reference output** for a project program is its committed output in the project directory. The harness saves those files, runs the project's `run.sh`, compares, and restores them, so a test run leaves the repository unchanged. The `tests/golden/` snapshots (made 2026-10-18) record what the interpreter did then, not necessarily what is correct.
 - **What is compared:** lines starting with `;` (SBCL compiler messages, with timestamps and paths) are ignored. A failure writes the new output and a diff to `$TMPDIR/iplv-regress/<name>/`, and the harness also reports any other file a run changed.
