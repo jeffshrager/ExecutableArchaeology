@@ -109,3 +109,15 @@ Profile of LT (2.6 s, 650,000 cycles): about 25% is J68's last-cell case, which 
 ## J153 for alphanumeric terms, 2026-10-18 (EPAM II)
 
 - **J153** prints SYMB for an alphanumeric data term (P=2, Q=1), and LINK only for an integer (P=0, Q=1). It printed LINK for any Q=1 term, so EPAM II's E4 printed the letter A as `0`. The Simon/Yngve deck only prints integers with J153, so its output is unchanged (`tests/regress.py`).
+
+## IPLisp, 2026-12-10
+
+Found while writing `../IPLisp/` (a Lisp 1.5 written in IPL-V). Probe decks are in `../IPLisp/probes/`.
+
+- ⚠ **`ipush` (P=1, P=4, every push-down)**: a stack whose top symbol was `0` was treated as empty, and the next push *overwrote* the 0 instead of pushing it down. So `10X1 100 10X2 J8` left X1 on top, not 0, and preserving (P=4) a W register holding 0 was silently lost, so its later restore popped one level too far. Now a push overwrites only a truly empty stack (head 0 with no pushed-down cells) and never when the symbol pushed is itself 0 (`probes/p2-smash.ipl`). Effects: **LT**: same proofs, same 1963 comparison table (24/24, same per-theorem subproblem counts and effort). The old behavior lost W-register preserves in M062 and M110. Only the absolute cycle stamps on "rejected problem" lines moved (`lt-stefferud-lisp.out` updated). **Annexer**: same annexed structure; only generated cell names (`9-468` → `9-471`, ...) changed (`output.txt`, `memory.txt` updated). Heuristic Coder and Yngve: unchanged.
+- **Line 1W24**: J180 reads, J155 prints, and J154/J156/J157/J160/J161/J181-J186 work in the line named by W24, one 80-column buffer per symbol, as in the manual. There was a single buffer for everything, so printing destroyed the card being read. With W24 = 0 (every older program) nothing changes.
+- **J182** makes an integer term when its input (0) is an integer term (manual: "the data type of input (0) determines the data type of the output"). Non-digits are ignored, and a `-` makes it negative. Otherwise it makes an alphanumeric term and now also sets its P=2, Q=1. (OPEN_ISSUES #2.)
+- **J112** (multiply) and **J113** (divide; remainder in the data term W11, as the manual says) added.
+- **J7** signals the condition `ipl-halt` before breaking, so a script can end cleanly when a program halts.
+- **J10** and **J131** give H5− when (1) or (0) names a J (a function here, not a cell), instead of crashing.
+- **H0 as an argument**: the debugging guard that refuses the symbol `H0` as a J's input now allows it for J2 and J77, which only compare symbols. J186 inputs the character H as H0.

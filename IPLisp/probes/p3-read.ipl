@@ -1,0 +1,85 @@
+.title PROBE 3 READING
+.code
+IN     10LIN          ; select the input line and its column
+       20W24
+       10CIN
+       20W25  0
+OUT    10LOUT
+       20W24
+       10COUT
+       20W25  0
+MAIN   IN
+       J180
+       LOOP
+       IN
+       10K10          ; col 10
+       11W25
+       J121
+       J8
+       10K3
+       20W30          ; width 3
+       10KA
+       J120          ; new alpha term
+       J182
+       OUT
+       J157          ; print it
+       J155
+       J154
+       IN
+       10K15
+       11W25
+       J121
+       J8
+       10K3
+       20W30
+       10K0
+       J120          ; new integer term
+       J182
+       40H0
+       10K1
+       J6
+       J110          ; n = n+1
+       OUT
+       J157
+       J155
+       J154
+       IN
+       J180
+       709-1
+       LOOP   0
+9-1    OUT
+       10X9
+       J156
+       J155   0
+LOOP   IN
+       J186
+       709-1
+       OUT
+       J156          ; char
+       10K1
+       J161
+       IN
+       709-2
+9-1    11W25
+       J125
+       10K20
+       J116          ; col < 20?
+       709-2
+       J8   LOOP
+9-2    J8
+       OUT
+       J155
+       J154   0
+.data
+K0     01 0
+K1     01 1
+K3     01 3
+K10    01 10
+K15    01 15
+K20    01 20
+CIN    01 1
+COUT   01 1
+LIN    00   0
+LOUT   00   0
+KA     21"     "
+.start MAIN

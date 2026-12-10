@@ -1,0 +1,81 @@
+.title PROBE 1 LISTS
+.code
+;; PL prints list (0) on one line
+PL     J60
+       709-9
+       12H0          ; push symbol in cell (0)
+       J156
+       10K1
+       J161   PL
+9-9    J8
+       J155
+       J154   0
+MAIN   10L           ; CAR
+       J81
+       J156
+       J155
+       J154
+       10L           ; CDR then CAR = 2nd
+       J60
+       J81
+       J156
+       J155
+       J154
+;; CONS Y (CDR L)
+       10L
+       J60           ; H0: C1
+       J120          ; H0: T (copy of C1)
+       40H0          ; dup
+       10Y1
+       J64           ; insert Y1 after T
+       60W1
+       100
+       21W1          ; zero T's symb
+       40H0
+       20W2          ; W2 = new list
+       PL            ; expect Y1 X2 X3
+       10L
+       PL            ; L unchanged: X1 X2 X3
+;; RPLACA on new list: set 1st to Z1; shared tail RPLACA 2nd elem -> Q1 shows in L
+       11W2
+       J60
+       J60           ; cell holding X2 (shared)
+       60W1
+       10Q1
+       21W1
+       J8
+       11W2
+       PL            ; Y1 Q1 X3
+       10L
+       PL            ; X1 Q1 X3
+;; zero symbol on H0 then push: must not smash
+       100
+       10X9
+       J8
+       J156          ; should print 0
+       J155
+       J154
+;; push/restore a cell holding 0
+       100
+       20W3          ; W3 = 0
+       40W3          ; preserve
+       10X7
+       20W3          ; W3 = X7
+       40W3
+       10X8
+       20W3
+       30W3
+       11W3
+       J156          ; X7
+       30W3
+       11W3
+       J156          ; 0
+       J155
+       J154   0
+.data
+L      00            ; list X1 X2 X3
+       00X1
+       00X2
+       00X3   0
+K1     01 1
+.start MAIN

@@ -1,0 +1,84 @@
+     PROBE 1 LISTS                      9
+     D1    = L                          1
+     R1    = PL                         1
+     R2    = MAIN                       1
+     ROUTINES                           5       00
+     PL PRINTS LIST (0) ON ONE LINE     1
+                                          R1      J60
+                                                709-9
+     PUSH SYMBOL IN CELL (0)                    12H0
+                                                  J156
+                                                10K1
+                                                  J161  R1
+                                          9-9     J8
+                                                  J155
+                                                  J154      0
+     CAR                                  R2    10D1
+                                                  J81
+                                                  J156
+                                                  J155
+                                                  J154
+     CDR THEN CAR = 2ND                         10D1
+                                                  J60
+                                                  J81
+                                                  J156
+                                                  J155
+                                                  J154
+     CONS Y (CDR L)                     1
+                                                10D1
+     H0  C1                                       J60
+     H0  T (COPY OF C1)                           J120
+     DUP                                        40H0
+                                                10Y1
+     INSERT Y1 AFTER T                            J64
+                                                60W1
+                                                100
+     ZERO T'S SYMB                              21W1
+                                                40H0
+     W2 = NEW LIST                              20W2
+     EXPECT Y1 X2 X3                              R1
+                                                10D1
+     L UNCHANGED  X1 X2 X3                        R1
+     RPLACA ON NEW LIST  SET 1ST TO Z1  1
+                                                11W2
+                                                  J60
+     CELL HOLDING X2 (SHARED)                     J60
+                                                60W1
+                                                10Q1
+                                                21W1
+                                                  J8
+                                                11W2
+     Y1 Q1 X3                                     R1
+                                                10D1
+     X1 Q1 X3                                     R1
+     ZERO SYMBOL ON H0 THEN PUSH  MUST N1
+                                                100
+                                                10X9
+                                                  J8
+     SHOULD PRINT 0                               J156
+                                                  J155
+                                                  J154
+     PUSH/RESTORE A CELL HOLDING 0      1
+                                                100
+     W3 = 0                                     20W3
+     PRESERVE                                   40W3
+                                                10X7
+     W3 = X7                                    20W3
+                                                40W3
+                                                10X8
+                                                20W3
+                                                30W3
+                                                11W3
+     X7                                           J156
+                                                30W3
+                                                11W3
+     0                                            J156
+                                                  J155
+                                                  J154      0
+     DATA                               5       01
+     LIST X1 X2 X3                        D1    00
+                                                00X1
+                                                00X2
+                                                00X3        0
+                                          K1    01          1
+     START                              5         R2

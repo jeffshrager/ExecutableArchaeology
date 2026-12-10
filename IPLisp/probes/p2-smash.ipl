@@ -1,0 +1,10 @@
+.title PROBE 2 PUSHDOWN OF 0
+.code
+MAIN   10X1
+       100
+       10X2
+       J8
+       J156          ; expect 0
+       J156          ; expect X1
+       J155   0
+.start MAIN

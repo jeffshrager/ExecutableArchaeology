@@ -1,0 +1,11 @@
+     PROBE 2 PUSHDOWN OF 0              9
+     R1    = MAIN                       1
+     ROUTINES                           5       00
+                                          R1    10X1
+                                                100
+                                                10X2
+                                                  J8
+     EXPECT 0                                     J156
+     EXPECT X1                                    J156
+                                                  J155      0
+     START                              5         R1

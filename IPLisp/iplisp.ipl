@@ -1,0 +1,1043 @@
+.title IPLISP  A LISP 1.5 IN IPL-V
+;
+; IPLisp: a small Lisp 1.5 written in IPL-V, using IPL-V as the machine
+; language of a list machine. mkdeck.py turns this file into iplisp.card.
+; See IPLisp_guide.md for the design; in brief:
+;
+;   Lisp list      an IPL list. CAR = J81. CDR = J60: the cell that holds
+;                  the CAR serves as the head of the rest of the list.
+;   NIL, T         atoms A1 and A2 (see .atom below)
+;   atom           a regional symbol of region A. Its description list is
+;                  the property list: PNAME, VALUE, EXPR, FEXPR, SUBR, FSUBR.
+;   print name     a list of alphanumeric data terms of 5 characters
+;   number         an integer data term
+;   variable       the cell named by the atom's VALUE: an IPL push-down
+;                  cell. Binding = preserve (P=4) + store, unbinding =
+;                  restore (P=3): Lisp 1.5's dynamic binding, with no a-list
+;   pushdown list  H0. EVAL leaves its value in H0. A SUBR takes its
+;                  arguments in H0, as a J does (LENGTH is J126 itself).
+;   predicate      sets H5 like an IPL test; TRUTH turns H5 into T or NIL
+;
+; Conventions. Each routine says what it takes from H0 and leaves there.
+; A routine that uses W registers preserves them first (J4n, J5n) and
+; restores them as it leaves (J3n). Register W30 and the line registers
+; W24, W25 belong to the I/O system.
+;
+.region A0 3000            ; Lisp atoms
+.region R0 200             ; routines
+.region D0 100             ; data
+.code
+;; ------------------------------------------------------------------
+;; INPUT AND OUTPUT LINES. J180 READS AND J155 PRINTS LINE 1W24, AND
+;; 1W25 IS THE CURRENT COLUMN. THE READER AND THE PRINTER EACH HAVE
+;; THEIR OWN LINE AND COLUMN, AND SELECT THEM BY SETTING W24 AND W25.
+;; ------------------------------------------------------------------
+IN     10L.IN              ; select the input line
+       20W24
+       10C.IN
+       20W25  0
+OUT    10L.OUT             ; select the output line
+       20W24
+       10C.OUT
+       20W25  0
+;; ------------------------------------------------------------------
+;; SMALL TESTS AND HELPERS
+;; ------------------------------------------------------------------
+TRUTH  709-1               ; H5+ -> T, H5- -> NIL, in H0
+       10@T   0
+9-1    10@NIL 0
+ATOMP  40H0                ; (0) atom or number? sets H5, pops (0)
+       J131
+       709-1
+       J8     J4
+9-1    J130   0
+ISNIL  10@NIL              ; (0) = NIL? sets H5, pops (0)
+       J2     0
+PENDING 11S.GO             ; H5+ if a GO or RETURN is waiting
+       10@NIL
+       J2
+       709-1
+       11S.RET
+       10@NIL
+       J2
+       J5     0
+9-1    J4     0
+NEXTC  11W25               ; advance the current column
+       J125
+       J8     0
+DIGITP 10DIGITS            ; (0) a digit character? sets H5, pops
+       J6
+       J77    0
+DELIMP 10DELIMS            ; (0) one of ( ) ' . ? sets H5, pops
+       J6
+       J77    0
+NORM   40H0                ; an empty list head becomes NIL
+       J60
+       J8
+       709-1  0
+9-1    J8
+       10@NIL 0
+;; ------------------------------------------------------------------
+;; CAR, CDR, CONS. A LIST IS NAMED BY A CELL WHOSE LINK IS THE CELL
+;; HOLDING ITS CAR. NO CELL'S LINK CAN BE SET TO AN ATOM, SO THERE ARE
+;; NO DOTTED PAIRS.
+;; ------------------------------------------------------------------
+CAR    40H0                ; (0) list -> its first element
+       ATOMP
+       709-1
+       10@CAR-OF-ATOM  ERR
+9-1    J81    0
+CDR    40H0                ; (0) list -> the rest; NIL at the end
+       ATOMP
+       709-1
+       J8
+       10@NIL 0
+9-1    J60                 ; the cell holding the CAR is the rest,
+       709-2               ; unless it is the last cell
+       40H0
+       J60
+       J8
+       709-2  0
+9-2    J8
+       10@NIL 0
+CONS   40H0                ; (1) x, (0) list -> a new list (x . list)
+       ISNIL
+       709-1
+       J8                  ; onto NIL: a new head
+       J50
+       J90    9-2
+9-1    40H0
+       ATOMP
+       709-3
+       J6
+       J8
+       10@DOTTED-PAIR  ERR
+9-3    J6                  ; onto a list: copy its head, which keeps
+       J50                 ; its LINK, so the new list shares the tail
+       J120
+9-2    40H0
+       11W0
+       J64                 ; x goes in a new cell after the head
+       60W0
+       100
+       21W0   J30          ; and the head's own symbol is cleared
+;; ------------------------------------------------------------------
+;; PRINTING
+;; ------------------------------------------------------------------
+PUTT   40H0                ; enter data term (0) in the line, or start
+       J157                ; a new line if it does not fit. H5+
+       709-1
+       J8     0
+9-1    J155
+       J154
+       J157   0
+PUTS   40H0                ; the same for a symbol, J156
+       J156
+       709-1
+       J8     0
+9-1    J155
+       J154
+       J156   0
+SPACE  10K1
+       J161   0
+TERPRI OUT
+       J155
+       J154   0
+FLUSH  OUT                 ; end a partly filled line
+       11W25
+       10K1
+       J114
+       709-1  0
+9-1    J155
+       J154   0
+PRIN   OUT                 ; print (0), pop it
+       40H0
+       J131
+       709-1
+       PUTT   0            ; a number
+9-1    40H0
+       J130
+       709-2
+       40H0                ; an atom: generate its print name pieces
+       10@PNAME
+       J10
+       709-3
+       J6
+       J8
+       10PUTT
+       J100   0
+9-3    PUTS   0            ; no print name (a routine): the symbol
+9-2    J50                 ; a list
+       10(
+       PUTS
+9-4    11W0
+       J60
+       20W0
+       709-9
+       12W0
+       PRIN
+       11W0
+       J60
+       J8
+       709-9
+       SPACE  9-4
+9-9    10)
+       PUTS   J30
+;; ------------------------------------------------------------------
+;; READING. THE TEXT IS IN COLUMNS 1-72 OF THE CARDS AFTER THE START
+;; CARD. J186 INPUTS A CHARACTER AS A SYMBOL (A IS A0, 7 IS 7), J182
+;; MAKES A FIELD INTO A DATA TERM, 5 CHARACTERS AT A TIME.
+;; ------------------------------------------------------------------
+SKIPWS 11W25               ; to the next non-blank character, reading
+       10K73               ; cards as needed. H5- at end of input
+       J115
+       709-3
+       J186
+       709-2
+       J8     J4
+9-2    NEXTC  SKIPWS
+9-3    J180
+       700    SKIPWS
+RD     IN                  ; read an S-expression into H0. H5- at end
+       READ1  0
+READ1  SKIPWS
+       700
+       J186
+       40H0
+       10(
+       J2
+       709-1
+       J8
+       NEXTC
+       READL  J4
+9-1    40H0
+       10'
+       J2
+       709-2
+       J8                  ; 'X reads as (QUOTE X)
+       NEXTC
+       READ1
+       709-8
+       10@QUOTE
+       J6
+       J92    J4
+9-2    40H0
+       10)
+       J2
+       709-3
+       NEXTC
+       10@NIL
+       10@UNEXPECTED-)  ERR
+9-3    40H0
+       10.
+       J2
+       709-4
+       J8
+       NEXTC
+       10@NIL
+       10@DOT-NOT-SUPPORTED  ERR
+9-4    J8
+       READAT J4
+9-8    10@NIL
+       10@END-OF-INPUT  ERR
+READL  J41                 ; the rest of a list after its (
+       J90                 ; W0 = head, W1 = last cell
+       60W0
+       60W1
+       J8
+9-1    SKIPWS
+       709-8
+       J186
+       40H0
+       10)
+       J2
+       709-2
+       J8
+       NEXTC
+       11W0
+       NORM   J31
+9-2    40H0
+       10.
+       J2
+       709-3
+       J8
+       10@NIL
+       10@DOT-NOT-SUPPORTED  ERR
+9-3    J8
+       READ1
+       11W1
+       J6
+       J64
+       11W1
+       J60
+       20W1   9-1
+9-8    10@NIL
+       10@END-OF-INPUT  ERR
+READAT J43                 ; an atom or a number
+       11W25               ; W0 = first column
+       J120
+       20W0
+       10K0                ; W1 = length
+       J120
+       20W1
+       J186                ; W2 = T while it can be a number
+       40H0
+       DIGITP
+       709-1
+       J8
+       10@T
+       20W2   9-3
+9-1    40H0
+       10-
+       J2
+       709-2
+       J8
+       10@MINUS
+       20W2   9-3
+9-2    J8
+       10@NIL
+       20W2
+9-3    11W1                ; count the character, go on
+       J125
+       J8
+       NEXTC
+       11W25
+       10K73
+       J115
+       709-5               ; end of the card
+       J186
+       709-5               ; blank
+       40H0
+       DELIMP
+       709-4
+       J8     9-5          ; delimiter
+9-4    DIGITP
+       709-6
+       11W2
+       10@MINUS
+       J2
+       709-3
+       10@T
+       20W2   9-3
+9-6    10@NIL
+       20W2   9-3
+9-5    11W0                ; back to the first column
+       11W25
+       J121
+       J8
+       11W2
+       10@T
+       J2
+       709-7
+       11W1                ; a number: one integer field
+       20W30
+       10K0
+       J120
+       J182
+       J4     J33
+9-7    J90                 ; an atom: its name, 5 columns at a time
+       20W3
+9-8    11W1
+       10K5
+       J116
+       709-9
+       10K5
+       20W30  9-10
+9-9    11W1
+       20W30
+9-10   10KBL
+       J120
+       J182
+       11W3
+       J6
+       J65
+       10K5
+       11W1
+       11W1
+       J111
+       J8
+       10K0
+       11W1
+       J115
+       709-11 9-8
+9-11   11W3
+       INTERN J33
+INTERN J41                 ; print name list (0) -> its atom
+       20W0
+       10S.OBL
+       20W1
+9-1    11W1                ; search the object list
+       J60
+       20W1
+       709-5
+       12W1
+       10@PNAME
+       J10
+       709-1
+       11W0
+       PNEQ
+       709-1
+       12W1   J31
+9-5    10S.FREE            ; new: take the next free regional symbol
+       J81
+       709-9
+       40H0
+       10S.FREE
+       J6
+       J69
+       40H0
+       11W0
+       10@PNAME
+       J11
+       40H0
+       10V.UNB
+       J120                ; its value cell, holding UNBOUND
+       10@VALUE
+       J11
+       40H0
+       10S.OBL
+       J6
+       J64    J31
+9-9    10@NIL
+       10@ATOM-SPACE-FULL  ERR
+PNEQ   J51                 ; print name lists (0), (1) equal? H5
+9-1    11W0
+       J60
+       20W0
+       709-3
+       11W1
+       J60
+       20W1
+       709-4
+       12W0
+       12W1
+       J114
+       709-4  9-1
+9-3    11W1
+       J60
+       J8
+       J5     J31
+9-4    J3     J31
+;; ------------------------------------------------------------------
+;; EVAL AND APPLY
+;; ------------------------------------------------------------------
+EVAL   40H0                ; form (0) -> its value
+       J131
+       709-1  0            ; a number is its own value
+9-1    40H0
+       J130
+       709-5
+       40H0                ; an atom: the symbol in its value cell
+       10@VALUE
+       J10
+       709-4
+       52H0
+       40H0
+       10@UNBOUND
+       J2
+       709-2
+       J8
+9-4    10@UNBOUND-VARIABLE  ERR
+9-2    J6
+       J8     0
+9-5    J42                 ; a form (F ARGS): W0 = form, W1 = F
+       20W0
+       11W0
+       J81
+       20W1
+       11W1
+       ATOMP
+       709-8
+       11W1
+       10@FSUBR
+       J10
+       709-6
+       20W2                ; FSUBR: give it the unevaluated arguments
+       11W0
+       CDR
+       01W2   J32
+9-6    11W1
+       10@FEXPR
+       J10
+       709-8
+       11W0                ; FEXPR: its lambda gets (ARGS)
+       CDR
+       J91
+       APPLY  J32
+9-8    11W1                ; otherwise evaluate the arguments
+       11W0
+       CDR
+       EVLIS
+       APPLY  J32
+EVLIS  J41                 ; list (0) -> list of the values
+       J90
+       60W0
+       60W1
+       J8
+       10EVL1
+       J100
+       11W0
+       NORM   J31
+EVL1   EVAL                ; the J100 subprocess: evaluate one form
+       11W1                ; and put the value at the end
+       J6
+       J64
+       11W1
+       J60
+       20W1
+       J4     0
+APPLY  J42                 ; (1) function, (0) arguments -> value
+       J21
+9-1    11W1                ; W0 = arguments, W1 = function
+       J131
+       709-2
+       11W1
+       10@UNDEFINED-FUNCTION  ERR
+9-2    11W1
+       J130
+       709-5
+       11W1
+       10@SUBR
+       J10
+       709-3
+       20W2                ; SUBR: arguments into H0, execute it
+       11W0
+       10PUSHIT
+       J100
+       01W2   J32
+9-3    11W1
+       10@EXPR
+       J10
+       709-4
+       20W1   9-5
+9-4    11W1                ; else the atom's value is the function
+       10@VALUE
+       J10
+       52H0
+       40H0
+       10@UNBOUND
+       J2
+       J5
+       709-6
+       40H0
+       11W1
+       J2
+       J5
+       709-6
+       20W1   9-1
+9-6    J8
+       11W1
+       10@UNDEFINED-FUNCTION  ERR
+9-5    11W1                ; a lambda expression
+       J81
+       40H0
+       10@LAMBDA
+       J2
+       709-7
+       J8
+       11W1
+       J82
+       20W2                ; W2 = the parameters
+       11W2
+       11W0
+       BIND
+       11W1                ; the body: cells after the parameters
+       J60
+       J60
+       EVBODY
+       11W2
+       UNBIND J32
+9-7    10@LABEL
+       J2
+       709-9
+       11W1                ; (LABEL NAME LAMBDA): bind NAME
+       J82
+       10@VALUE
+       J10
+       20W2
+       41W2
+       11W1
+       J83
+       21W2
+       11W1
+       J83
+       11W0
+       APPLY
+       31W2   J32
+9-9    11W1
+       10@UNDEFINED-FUNCTION  ERR
+PUSHIT J4     0            ; J100 subprocess: leave the symbol in H0
+BIND   J42                 ; (1) parameters, (0) values
+       J21
+9-1    11W1                ; W0 = values, W1 = parameters
+       J60
+       20W1
+       709-9
+       11W0
+       J60
+       20W0
+       709-3
+       12W0   9-4
+9-3    10@NIL              ; (a missing value)
+9-4    12W1                ; preserve the variable's value cell,
+       10@VALUE            ; then store the value in it
+       J10
+       20W2
+       41W2
+       21W2   9-1
+9-9    J32    0
+UNBIND J41                 ; parameters (0): restore their value cells
+       20W0
+9-1    11W0
+       J60
+       20W0
+       709-9
+       12W0
+       10@VALUE
+       J10
+       20W1
+       31W1   9-1
+9-9    J31    0
+BINDNIL J41                ; variables (0): bind each to NIL
+       20W0
+9-1    11W0
+       J60
+       20W0
+       709-9
+       12W0
+       10@VALUE
+       J10
+       20W1
+       41W1
+       10@NIL
+       21W1   9-1
+9-9    J31    0
+EVBODY J40                 ; evaluate the forms in the cells after
+       20W0                ; cell (0); value of the last, or NIL
+       10@NIL
+9-1    11W0
+       J60
+       20W0
+       709-9
+       J8
+       12W0
+       EVAL
+       PENDING
+       709-1
+9-9    J30    0
+;; ------------------------------------------------------------------
+;; FSUBRS: SPECIAL FORMS. EACH TAKES ITS UNEVALUATED ARGUMENT LIST.
+;; ------------------------------------------------------------------
+F.QUOTE J81   0
+F.COND J40
+       20W0
+9-1    11W0
+       J60
+       20W0
+       709-8
+       12W0
+       J81
+       EVAL
+       40H0
+       ISNIL
+       709-2
+       J8     9-1
+9-2    12W0
+       J60
+       40H0
+       J60
+       J8
+       709-3
+       J6
+       J8
+       EVBODY J30
+9-3    J8     J30
+9-8    10@NIL J30
+F.AND  J40
+       20W0
+       10@T
+9-1    11W0
+       J60
+       20W0
+       709-9
+       J8
+       12W0
+       EVAL
+       40H0
+       ISNIL
+       709-1
+9-9    J30    0
+F.OR   J40
+       20W0
+       10@NIL
+9-1    11W0
+       J60
+       20W0
+       709-9
+       J8
+       12W0
+       EVAL
+       40H0
+       ISNIL
+       709-9  9-1
+9-9    J30    0
+F.LIST EVLIS  0
+F.SETQ J41                 ; (SETQ VAR FORM)
+       20W0
+       11W0
+       J81
+       10@VALUE
+       J10
+       20W1
+       11W0
+       J82
+       EVAL
+       61W1   J31
+F.DEFINE J41               ; (DEFINE ((NAME LAMBDA) ...))
+       J81
+       20W0
+       J90
+       20W1
+9-1    11W0
+       J60
+       20W0
+       709-9
+       12W0
+       J81
+       40H0
+       12W0
+       J82
+       10@EXPR
+       J11
+       11W1
+       J6
+       J65    9-1
+9-9    11W1
+       NORM   J31
+F.PROG J43                 ; (PROG VARS STATEMENTS...)
+       20W0                ; W0 = arguments, W1 = variables,
+       11W0                ; W2 = the statement cell
+       J81
+       20W1
+       11W1
+       BINDNIL
+       11W0
+       J60
+       20W2
+       10@NIL
+9-1    11W2
+       J60
+       20W2
+       709-9
+       12W2
+       ATOMP
+       J5
+       709-1               ; a label
+       12W2
+       EVAL
+       J8
+       11S.RET
+       10@NIL
+       J2
+       709-5
+       11S.GO
+       10@NIL
+       J2
+       709-6  9-1
+9-6    11W0                ; GO: find the label (J62 searches on
+       J60                 ; from the variable list's cell)
+       11S.GO
+       J62
+       709-7
+       20W2
+       10@NIL
+       20S.GO 9-1
+9-7    J8
+       11S.GO
+       10@NIL
+       20S.GO
+       10@LABEL-NOT-FOUND  ERR
+9-5    J8                  ; RETURN
+       11S.RVAL
+       10@NIL
+       20S.RET
+9-9    11W1
+       UNBIND J33
+F.GO   J81                 ; (GO LABEL)
+       20S.GO
+       10@NIL 0
+;; ------------------------------------------------------------------
+;; SUBRS. ARGUMENTS IN H0, THE FIRST ONE DEEPEST.
+;; ------------------------------------------------------------------
+S.RETURN 60S.RVAL
+       10@T
+       20S.RET 0
+S.ATOM ATOMP  TRUTH
+S.NULL ISNIL  TRUTH
+S.NUMBERP J131 TRUTH
+S.EQ   J51                 ; J2, or J114 for two numbers
+       11W0
+       J131
+       709-1
+       11W1
+       J131
+       709-1
+       11W0
+       11W1
+       J114   9-2
+9-1    11W0
+       11W1
+       J2
+9-2    J31    TRUTH
+S.RPLACA J51
+       11W1
+       11W1
+       J60
+       20W1
+       11W0
+       21W1   J31
+S.RPLACD J42               ; the first cell takes the LINK of a copy
+       J21
+       11W1                ; of the new tail's head (J121)
+       11W1
+       J60
+       20W2
+       11W0
+       ISNIL
+       709-1
+       J90    9-2
+9-1    11W0
+       J120
+9-2    60W0
+       12W2
+       21W0
+       11W2
+       J121
+       J8     J32
+NUM1   40H0
+       J131
+       709-1  0
+9-1    10@NOT-A-NUMBER  ERR
+NUM2   40H0
+       J131
+       709-2
+       J6
+       40H0
+       J131
+       J6
+       709-1  0
+9-1    J6
+9-2    10@NOT-A-NUMBER  ERR
+S.PLUS NUM2
+       10K0
+       J120
+       J110   0
+S.DIFF NUM2
+       J6
+       10K0
+       J120
+       J111   0
+S.TIMES NUM2
+       10K0
+       J120
+       J112   0
+S.QUOT NUM2
+       J6
+       10K0
+       J120
+       J113   0
+S.REM  NUM2
+       J6
+       10K0
+       J120
+       J113
+       J8
+       10W11
+       J120   0
+S.ADD1 NUM1
+       10K1
+       10K0
+       J120
+       J110   0
+S.SUB1 NUM1
+       10K1
+       J6
+       10K0
+       J120
+       J111   0
+S.LESSP NUM2
+       J115   TRUTH
+S.GREATERP NUM2
+       J116   TRUTH
+S.ZEROP NUM1
+       J117   TRUTH
+S.MINUSP NUM1
+       10K0
+       J115   TRUTH
+S.GET  J10
+       709-1  0
+9-1    10@NIL 0
+S.PUT  J52                 ; (PUT ATOM INDICATOR VALUE) -> VALUE
+       11W2
+       11W0
+       11W1
+       J11
+       11W0   J32
+S.REMPROP J14
+       10@NIL 0
+S.PRINT 40H0
+       PRIN
+       TERPRI 0
+S.PRIN1 40H0
+       PRIN   0
+S.TERPRI TERPRI
+       10@NIL 0
+S.READ RD
+       709-1  0
+9-1    10@NIL
+       10@END-OF-INPUT  ERR
+S.SET  J6                  ; (SET VAR VALUE)
+       10@VALUE
+       J10
+       J50
+       61W0   J30
+;; ------------------------------------------------------------------
+;; ERRORS PRINT A MESSAGE AND GO BACK TO THE TOP LEVEL WITHOUT
+;; UNWINDING. (1) IS THE CULPRIT, (0) THE MESSAGE ATOM.
+;; ------------------------------------------------------------------
+ERR    FLUSH
+       10K.ERR1
+       PUTT
+       SPACE
+       10K.ERR2
+       PUTT
+       SPACE
+       PRIN
+       SPACE
+       PRIN
+       TERPRI
+       10@NIL
+       20S.GO
+       10@NIL
+       20S.RET TOP
+;; ------------------------------------------------------------------
+;; THE TOP LEVEL: READ, ECHO, EVAL, PRINT, UNTIL THE CARDS RUN OUT
+;; ------------------------------------------------------------------
+TOP    RD
+       709-9
+       OUT
+       10K.STAR
+       PUTT
+       SPACE
+       40H0
+       PRIN
+       TERPRI
+       EVAL
+       PRIN
+       TERPRI TOP
+9-9    FLUSH
+       J7     0
+.data
+L.IN   000    0            ; names of the two lines
+L.OUT  000    0
+C.IN   01 1                ; their current columns
+C.OUT  01 1
+K0     01 0
+K1     01 1
+K5     01 5
+K73    01 73
+KBL    21"     "
+K.STAR 21"*"
+K.ERR1 21"***"
+K.ERR2 21"ERROR"
+S.GO   00@NIL 0            ; the label of a pending GO
+S.RET  00@NIL 0            ; T while a RETURN is pending
+S.RVAL 00@NIL 0            ; its value
+V.UNB  00@UNBOUND 0        ; model for new value cells
+DIGITS 000
+       000
+       001
+       002
+       003
+       004
+       005
+       006
+       007
+       008
+       009    0
+DELIMS 000
+       00(
+       00)
+       00'
+       00.    0
+;; ------------------------------------------------------------------
+;; THE BUILT-IN ATOMS
+;; ------------------------------------------------------------------
+.atom NIL
+.atom T
+.atom UNBOUND
+.atom PNAME
+.atom VALUE
+.atom EXPR
+.atom FEXPR
+.atom SUBR
+.atom FSUBR
+.atom LAMBDA
+.atom LABEL
+.atom MINUS
+.atom QUOTE FSUBR=F.QUOTE
+.atom FUNCTION FSUBR=F.QUOTE
+.atom COND FSUBR=F.COND
+.atom AND FSUBR=F.AND
+.atom OR FSUBR=F.OR
+.atom LIST FSUBR=F.LIST
+.atom SETQ FSUBR=F.SETQ
+.atom DEFINE FSUBR=F.DEFINE
+.atom PROG FSUBR=F.PROG
+.atom GO FSUBR=F.GO
+.atom RETURN SUBR=S.RETURN
+.atom CAR SUBR=CAR
+.atom CDR SUBR=CDR
+.atom CONS SUBR=CONS
+.atom ATOM SUBR=S.ATOM
+.atom EQ SUBR=S.EQ
+.atom NULL SUBR=S.NULL
+.atom NOT SUBR=S.NULL
+.atom NUMBERP SUBR=S.NUMBERP
+.atom RPLACA SUBR=S.RPLACA
+.atom RPLACD SUBR=S.RPLACD
+.atom PLUS SUBR=S.PLUS
+.atom DIFFERENCE SUBR=S.DIFF
+.atom TIMES SUBR=S.TIMES
+.atom QUOTIENT SUBR=S.QUOT
+.atom REMAINDER SUBR=S.REM
+.atom ADD1 SUBR=S.ADD1
+.atom SUB1 SUBR=S.SUB1
+.atom LESSP SUBR=S.LESSP
+.atom GREATERP SUBR=S.GREATERP
+.atom ZEROP SUBR=S.ZEROP
+.atom MINUSP SUBR=S.MINUSP
+.atom LENGTH SUBR=J126
+.atom GET SUBR=S.GET
+.atom PUT SUBR=S.PUT
+.atom REMPROP SUBR=S.REMPROP
+.atom PRINT SUBR=S.PRINT
+.atom PRIN1 SUBR=S.PRIN1
+.atom TERPRI SUBR=S.TERPRI
+.atom READ SUBR=S.READ
+.atom EVAL SUBR=EVAL
+.atom APPLY SUBR=APPLY
+.atom SET SUBR=S.SET
+.atom UNBOUND-VARIABLE
+.atom UNDEFINED-FUNCTION
+.atom CAR-OF-ATOM
+.atom DOTTED-PAIR
+.atom NOT-A-NUMBER
+.atom UNEXPECTED-)
+.atom DOT-NOT-SUPPORTED
+.atom END-OF-INPUT
+.atom LABEL-NOT-FOUND
+.atom ATOM-SPACE-FULL
+.free A1000 A2999
+.oblist
+.start TOP

@@ -1,0 +1,43 @@
+* (QUOTE (A (B C) D))
+(A (B C) D)
+* (CAR (QUOTE (A B C)))
+A
+* (CDR (QUOTE (A B C)))
+(B C)
+* (CDR (QUOTE (C)))
+NIL
+* (CONS (QUOTE A) (QUOTE (B C)))
+(A B C)
+* (CONS (QUOTE (A)) NIL)
+((A))
+* (LIST (QUOTE A) (LIST (QUOTE B) (QUOTE C)) NIL)
+(A (B C) NIL)
+* (ATOM (QUOTE A))
+T
+* (ATOM (QUOTE (A)))
+NIL
+* (ATOM 7)
+T
+* (EQ (QUOTE A) (QUOTE A))
+T
+* (EQ (QUOTE A) (QUOTE B))
+NIL
+* (EQ 3 3)
+T
+* (NULL NIL)
+T
+* (NULL (QUOTE (A)))
+NIL
+* (LENGTH (QUOTE (A B C D E)))
+5
+* (APPEND (QUOTE (A B)) (QUOTE (C D)))
+(A B C D)
+* (REVERSE (QUOTE (1 2 3 4)))
+(4 3 2 1)
+* (MEMBER (QUOTE C) (QUOTE (A B C)))
+T
+* (EQUAL (QUOTE (A (B (C)))) (QUOTE (A (B (C)))))
+T
+* (LAST (QUOTE (A B C)))
+C
+*** HALT (J7)

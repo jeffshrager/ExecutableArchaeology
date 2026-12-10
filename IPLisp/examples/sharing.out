@@ -1,0 +1,21 @@
+* (SETQ TAIL (QUOTE (B C)))
+(B C)
+* (SETQ L1 (CONS (QUOTE A) TAIL))
+(A B C)
+* (SETQ L2 (CONS (QUOTE X) TAIL))
+(X B C)
+* (RPLACA TAIL (QUOTE BEE))
+(BEE C)
+* L1
+(A BEE C)
+* L2
+(X BEE C)
+* (EQ (CDR L1) TAIL)
+NIL
+* (EQUAL (CDR L1) TAIL)
+T
+* (RPLACD L1 (QUOTE (Y Z)))
+(A Y Z)
+* L1
+(A Y Z)
+*** HALT (J7)

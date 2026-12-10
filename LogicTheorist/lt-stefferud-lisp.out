@@ -13,10 +13,10 @@ To load "fiveam":
     fiveam
 ; Loading "fiveam"
 
-; compiling file "/Users/jeffshrager/Desktop/AIHistory/ExecutableArchaeology/repo/LogicTheorist/../IPL-V/iplv.lisp" (written 03 OCT 2026 10:37:25 AM):
+; compiling file "/Users/jeffshrager/Desktop/AIHistory/ExecutableArchaeology/repo/LogicTheorist/../IPL-V/iplv.lisp" (written 10 DEC 2026 09:04:59 AM):
 
 ; wrote /Users/jeffshrager/Desktop/AIHistory/ExecutableArchaeology/repo/LogicTheorist/iplv.fasl
-; compilation finished in 0:00:02.126
+; compilation finished in 0:00:02.181
 WARNING: Cell "M14-9-1" is being added for missing local symbol "9-1"!
 WARNING: Cell "M15-9-1" is being added for missing local symbol "9-1"!
 WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
@@ -215,8 +215,8 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 :::::::::::::::::::::::::::::::: TO PROVE                                                                        
 :::::::::::::::::::::::::::::::: *2.08   PIP                                                                     
 ::::::::::::::::::::::::::::::::            1.   -PVP                         *1.01, REPLACEMENT                 
-::::::::::::::::::::::::::::::::            118882   P                        *2.02, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            119282   (PIP)V(PIP)              *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            119608   P                        *2.02, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            120010   (PIP)V(PIP)              *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            2.   (PVP)IP                      *2.07, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::                                                                                 
 ::::::::::::::::::::::::::::::::                                                                                 
@@ -306,9 +306,9 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 :::::::::::::::::::::::::::::::: TO PROVE                                                                        
 :::::::::::::::::::::::::::::::: *2.13   PV---P                                                                  
 ::::::::::::::::::::::::::::::::            1.   ---PVP                       *1.4, DETACHMENT                   
-::::::::::::::::::::::::::::::::            144205   ---P                     *1.3, DETACHMENT.  REJECTED PROBLEM
-::::::::::::::::::::::::::::::::            144858   PV---P                   *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            146562   (PV---P)V(PV---P)        *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            145231   ---P                     *1.3, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            145886   PV---P                   *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            147592   (PV---P)V(PV---P)        *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            2.   -PI---P                      *2.11, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::                                                                                 
 ::::::::::::::::::::::::::::::::                                                                                 
@@ -332,49 +332,49 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 :::::::::::::::::::::::::::::::: TO PROVE                                                                        
 :::::::::::::::::::::::::::::::: *2.14   --PIP                                                                   
 ::::::::::::::::::::::::::::::::            1.   ---PVP                       *1.01, REPLACEMENT                 
-::::::::::::::::::::::::::::::::            156450   P                        *2.02, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            156942   --PIP                    *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            158374   (--PIP)V(--PIP)          *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            157573   P                        *2.02, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            158067   --PIP                    *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            159501   (--PIP)V(--PIP)          *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            2.   ----PIP                      *2.12, FORWARD CHAINING            
-::::::::::::::::::::::::::::::::            161658   --PIP                    *2.08, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            162806   --PIP                    *2.08, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            3.   (--PV--P)IP                  *2.07, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            4.   (BI--P)IP                    *2.02, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            5.   (AV--P)IP                    *1.3, FORWARD CHAINING             
-::::::::::::::::::::::::::::::::            171679   --PIP                    *2.08, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            172873   --PIP                    *2.08, BACKWARD CHAINING.  REJEC   
 ::::::::::::::::::::::::::::::::            6.   --PI(PVP)                    *1.2, BACKWARD CHAINING            
 :::::::::::::::::::::::::::::::: 6.      --PI(PVP)                                                               
 ::::::::::::::::::::::::::::::::            7.   ---PV(PVP)                   *1.01, REPLACEMENT                 
-::::::::::::::::::::::::::::::::            179388   PVP                      *2.02, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            180059   --PI(PVP)                *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            181885   (--PI(PVP))V(--PI(PVP))  *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            180624   PVP                      *2.02, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            181297   --PI(PVP)                *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            183125   (--PI(PVP))V(--PI(PVP))  *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            8.   ----PI(PVP)                  *2.12, FORWARD CHAINING            
-::::::::::::::::::::::::::::::::            186627   --PI(PVP)                *2.08, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            187894   --PI(PVP)                *2.08, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            9.   (--PV--P)I(PVP)              *2.07, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            10.   (BI--P)I(PVP)               *2.02, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            11.   (AV--P)I(PVP)               *1.3, FORWARD CHAINING             
-::::::::::::::::::::::::::::::::            203186   --PIP                    *2.07, BACKWARD CHAINING.  REJEC   
-::::::::::::::::::::::::::::::::            204762   --PI(PVP)                *1.4, BACKWARD CHAINING.  REJEC    
-::::::::::::::::::::::::::::::::            206705   --PIP                    *1.3, BACKWARD CHAINING.  REJEC    
-::::::::::::::::::::::::::::::::            208223   --PI(PVP)                *2.08, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            204524   --PIP                    *2.07, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            206103   --PI(PVP)                *1.4, BACKWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            208049   --PIP                    *1.3, BACKWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            209570   --PI(PVP)                *2.08, BACKWARD CHAINING.  REJEC   
 ::::::::::::::::::::::::::::::::            12.   --PI((PVP)V(PVP))           *1.2, BACKWARD CHAINING            
 :::::::::::::::::::::::::::::::: 12.     --PI((PVP)V(PVP))                                                       
 ::::::::::::::::::::::::::::::::            13.   ---PV((PVP)V(PVP))          *1.01, REPLACEMENT                 
-::::::::::::::::::::::::::::::::            218186   (PVP)V(PVP)              *2.02, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            219192   --PI((PVP)V(PVP))        *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            221808   (--PI((PVP)V(PVP)))V(--PI((PVP)V(PVP)))  *1.2, DETACHMENT.  
+::::::::::::::::::::::::::::::::            219575   (PVP)V(PVP)              *2.02, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            220583   --PI((PVP)V(PVP))        *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            223201   (--PI((PVP)V(PVP)))V(--PI((PVP)V(PVP)))  *1.2, DETACHMENT.  
 ::::::::::::::::::::::::::::::::            14.   ----PI((PVP)V(PVP))         *2.12, FORWARD CHAINING            
-::::::::::::::::::::::::::::::::            227979   --PI((PVP)V(PVP))        *2.08, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            229399   --PI((PVP)V(PVP))        *2.08, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            15.   (--PV--P)I((PVP)V(PVP))     *2.07, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            16.   (BI--P)I((PVP)V(PVP))       *2.02, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            17.   (AV--P)I((PVP)V(PVP))       *1.3, FORWARD CHAINING             
-::::::::::::::::::::::::::::::::            249056   --PI(PVP)                *2.07, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            250547   --PI(PVP)                *2.07, BACKWARD CHAINING.  REJEC   
 ::::::::::::::::::::::::::::::::            18.   --PI(PV((PVP)VP))           *1.5, BACKWARD CHAINING            
-::::::::::::::::::::::::::::::::            255276   --PI((PVP)V(PVP))        *1.4, BACKWARD CHAINING.  REJEC    
-::::::::::::::::::::::::::::::::            258005   --PI(PVP)                *1.3, BACKWARD CHAINING.  REJEC    
-::::::::::::::::::::::::::::::::            259992   --PI((PVP)V(PVP))        *2.08, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            256784   --PI((PVP)V(PVP))        *1.4, BACKWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            259516   --PI(PVP)                *1.3, BACKWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            261506   --PI((PVP)V(PVP))        *2.08, BACKWARD CHAINING.  REJEC   
 ::::::::::::::::::::::::::::::::            19.   --PI(((PVP)V(PVP))V((PVP)V(PVP)))  *1.2, BACKWARD CHAINING     
 :::::::::::::::::::::::::::::::: 1.      ---PVP                                                                  
-::::::::::::::::::::::::::::::::            268548   --PIP                    *1.01, REPLACEMENT.  REJECTED P    
+::::::::::::::::::::::::::::::::            270092   --PIP                    *1.01, REPLACEMENT.  REJECTED P    
 ::::::::::::::::::::::::::::::::            20.   PV---P                      *1.4, DETACHMENT                   
 ::::::::::::::::::::::::::::::::                                                                                 
 ::::::::::::::::::::::::::::::::                                                                                 
@@ -400,83 +400,83 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 :::::::::::::::::::::::::::::::: TO PROVE                                                                        
 :::::::::::::::::::::::::::::::: *2.15   (-PIQ)I(-QIP)                                                           
 ::::::::::::::::::::::::::::::::            1.   (--PVQ)I(--QVP)                   , SUBLEVEL REPLACEMENT        
-::::::::::::::::::::::::::::::::            283313   (--PVQ)I(--QVP)               , SUBLEVEL REPLACEMENT.  REJEC
+::::::::::::::::::::::::::::::::            284932   (--PVQ)I(--QVP)               , SUBLEVEL REPLACEMENT.  REJEC
 ::::::::::::::::::::::::::::::::            2.   (-(-PIQ))V(-QIP)             *1.01, REPLACEMENT                 
 ::::::::::::::::::::::::::::::::            3.   -QI((-PIQ)IP)                *2.04, DETACHMENT                  
 ::::::::::::::::::::::::::::::::            4.   -QIP                         *2.02, DETACHMENT                  
 ::::::::::::::::::::::::::::::::            5.   -(-((-PIQ)I(-QIP)))          *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            299852   (-PIQ)I(-QIP)            *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            302058   ((-PIQ)I(-QIP))V((-PIQ)I(-QIP))  *1.2, DETACHMENT.  REJEC   
+::::::::::::::::::::::::::::::::            301519   (-PIQ)I(-QIP)            *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            303727   ((-PIQ)I(-QIP))V((-PIQ)I(-QIP))  *1.2, DETACHMENT.  REJEC   
 ::::::::::::::::::::::::::::::::            6.   ((QIC)I(-PIC))I(-QIP)        *2.06, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            7.   ((CI-P)I(CIQ))I(-QIP)        *2.05, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            8.   ((AV-P)I(AVQ))I(-QIP)        *1.6, FORWARD CHAINING             
 ::::::::::::::::::::::::::::::::            9.   (-(-(-PIQ)))I(-QIP)          *2.12, FORWARD CHAINING            
-::::::::::::::::::::::::::::::::            322023   (-PIQ)I(-QIP)            *2.08, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            323758   (-PIQ)I(-QIP)            *2.08, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            10.   ((-PIQ)V(-PIQ))I(-QIP)      *2.07, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            11.   (BI(-PIQ))I(-QIP)           *2.02, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            12.   (AV(-PIQ))I(-QIP)           *1.3, FORWARD CHAINING             
 ::::::::::::::::::::::::::::::::            13.   (-PIQ)IP                    *2.02, BACKWARD CHAINING           
 ::::::::::::::::::::::::::::::::            14.   (-PIQ)I(-(-(-QIP)))         *2.14, BACKWARD CHAINING           
-::::::::::::::::::::::::::::::::            344338   (-PIQ)I(-QIP)            *2.08, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            346150   (-PIQ)I(-QIP)            *2.08, BACKWARD CHAINING.  REJEC   
 ::::::::::::::::::::::::::::::::            15.   (-PIQ)I((-QIP)V(-QIP))      *1.2, BACKWARD CHAINING            
 :::::::::::::::::::::::::::::::: 4.      -QIP                                                                    
 ::::::::::::::::::::::::::::::::            16.   --QVP                       *1.01, REPLACEMENT                 
-::::::::::::::::::::::::::::::::            353615   P                        *2.02, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            355470   P                        *2.02, DETACHMENT.  REJECTED PROBLE
 ::::::::::::::::::::::::::::::::            17.   -(-(-QIP))                  *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            355640   -QIP                     *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            356845   (-QIP)V(-QIP)            *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            357499   -QIP                     *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            358706   (-QIP)V(-QIP)            *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            18.   ---QIP                      *2.12, FORWARD CHAINING            
-::::::::::::::::::::::::::::::::            360188   -QIP                     *2.08, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            362076   -QIP                     *2.08, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            19.   (-QV-Q)IP                   *2.07, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            20.   (BI-Q)IP                    *2.02, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            21.   (AV-Q)IP                    *1.3, FORWARD CHAINING             
 ::::::::::::::::::::::::::::::::            22.   -QI--P                      *2.14, BACKWARD CHAINING           
-::::::::::::::::::::::::::::::::            371545   -QIP                     *2.08, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            373491   -QIP                     *2.08, BACKWARD CHAINING.  REJEC   
 ::::::::::::::::::::::::::::::::            23.   -QI(PVP)                    *1.2, BACKWARD CHAINING            
 :::::::::::::::::::::::::::::::: 23.     -QI(PVP)                                                                
 ::::::::::::::::::::::::::::::::            24.   --QV(PVP)                   *1.01, REPLACEMENT                 
-::::::::::::::::::::::::::::::::            378541   PVP                      *2.02, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            380530   PVP                      *2.02, DETACHMENT.  REJECTED PROBLE
 ::::::::::::::::::::::::::::::::            25.   -(-(-QI(PVP)))              *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            381108   -QI(PVP)                 *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            382707   (-QI(PVP))V(-QI(PVP))    *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            383101   -QI(PVP)                 *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            384702   (-QI(PVP))V(-QI(PVP))    *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            26.   ---QI(PVP)                  *2.12, FORWARD CHAINING            
-::::::::::::::::::::::::::::::::            387498   -QI(PVP)                 *2.08, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            389526   -QI(PVP)                 *2.08, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            27.   (-QV-Q)I(PVP)               *2.07, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            28.   (BI-Q)I(PVP)                *2.02, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            29.   (AV-Q)I(PVP)                *1.3, FORWARD CHAINING             
-::::::::::::::::::::::::::::::::            402681   -QIP                     *2.07, BACKWARD CHAINING.  REJEC   
-::::::::::::::::::::::::::::::::            404032   -QI(PVP)                 *1.4, BACKWARD CHAINING.  REJEC    
-::::::::::::::::::::::::::::::::            405750   -QIP                     *1.3, BACKWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            404780   -QIP                     *2.07, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            406134   -QI(PVP)                 *1.4, BACKWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            407855   -QIP                     *1.3, BACKWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            30.   -QI(-(-(PVP)))              *2.14, BACKWARD CHAINING           
-::::::::::::::::::::::::::::::::            409983   -QI(PVP)                 *2.08, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            412103   -QI(PVP)                 *2.08, BACKWARD CHAINING.  REJEC   
 ::::::::::::::::::::::::::::::::            31.   -QI((PVP)V(PVP))            *1.2, BACKWARD CHAINING            
 :::::::::::::::::::::::::::::::: 13.     (-PIQ)IP                                                                
 ::::::::::::::::::::::::::::::::            32.   (-(-PIQ))VP                 *1.01, REPLACEMENT                 
-::::::::::::::::::::::::::::::::            418339   P                        *2.02, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            420503   P                        *2.02, DETACHMENT.  REJECTED PROBLE
 ::::::::::::::::::::::::::::::::            33.   -(-((-PIQ)IP))              *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            420810   (-PIQ)IP                 *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            422419   ((-PIQ)IP)V((-PIQ)IP)    *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            422978   (-PIQ)IP                 *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            424589   ((-PIQ)IP)V((-PIQ)IP)    *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            34.   ((QIC)I(-PIC))IP            *2.06, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            35.   ((CI-P)I(CIQ))IP            *2.05, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            36.   ((AV-P)I(AVQ))IP            *1.6, FORWARD CHAINING             
 ::::::::::::::::::::::::::::::::            37.   (-(-(-PIQ)))IP              *2.12, FORWARD CHAINING            
-::::::::::::::::::::::::::::::::            436826   (-PIQ)IP                 *2.08, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            439050   (-PIQ)IP                 *2.08, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            38.   ((-PIQ)V(-PIQ))IP           *2.07, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            39.   (BI(-PIQ))IP                *2.02, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            40.   (AV(-PIQ))IP                *1.3, FORWARD CHAINING             
 ::::::::::::::::::::::::::::::::            41.   (-PIQ)I--P                  *2.14, BACKWARD CHAINING           
-::::::::::::::::::::::::::::::::            451014   (-PIQ)IP                 *2.08, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            453296   (-PIQ)IP                 *2.08, BACKWARD CHAINING.  REJEC   
 ::::::::::::::::::::::::::::::::            42.   (-PIQ)I(PVP)                *1.2, BACKWARD CHAINING            
 :::::::::::::::::::::::::::::::: 16.     --QVP                                                                   
-::::::::::::::::::::::::::::::::            456604   -QIP                     *1.01, REPLACEMENT.  REJECTED P    
+::::::::::::::::::::::::::::::::            458917   -QIP                     *1.01, REPLACEMENT.  REJECTED P    
 ::::::::::::::::::::::::::::::::            43.   PV--Q                       *1.4, DETACHMENT                   
-::::::::::::::::::::::::::::::::            460367   P                        *1.3, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            462702   P                        *1.3, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            44.   -(-(--QVP))                 *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            462695   --QVP                    *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            464173   (--QVP)V(--QVP)          *1.2, DETACHMENT.  REJECTED PROBLEM
-::::::::::::::::::::::::::::::::            465295   -QIP                     *2.10, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            465034   --QVP                    *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            466514   (--QVP)V(--QVP)          *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            467650   -QIP                     *2.10, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            45.   -----QIP                    *2.13, FORWARD CHAINING            
-::::::::::::::::::::::::::::::::            469462   ---QIP                   *2.11, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            471833   ---QIP                   *2.11, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            46.   --QI--P                     *2.14, BACKWARD CHAINING           
 ::::::::::::::::::::::::::::::::            47.   --QIP                       *2.08, BACKWARD CHAINING           
 ::::::::::::::::::::::::::::::::            48.   --QI(PVP)                   *1.2, BACKWARD CHAINING            
@@ -491,10 +491,10 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 ::::::::::::::::::::::::::::::::            1.   -PV(PVQ)                     *1.01, REPLACEMENT                 
 ::::::::::::::::::::::::::::::::            2.   PVQ                          *2.02, DETACHMENT                  
 ::::::::::::::::::::::::::::::::            3.   -(-(PI(PVQ)))                *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            488275   PI(PVQ)                  *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            489655   (PI(PVQ))V(PI(PVQ))      *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            490780   PI(PVQ)                  *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            492162   (PI(PVQ))V(PI(PVQ))      *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            4.   --PI(PVQ)                    *2.12, FORWARD CHAINING            
-::::::::::::::::::::::::::::::::            493971   PI(PVQ)                  *2.08, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            496510   PI(PVQ)                  *2.08, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            5.   (PVP)I(PVQ)                  *2.07, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            6.   (BIP)I(PVQ)                  *2.02, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            7.   (AVP)I(PVQ)                  *1.3, FORWARD CHAINING             
@@ -542,9 +542,9 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 :::::::::::::::::::::::::::::::: TO PROVE                                                                        
 :::::::::::::::::::::::::::::::: *2.24   PI(-PIQ)                                                                
 ::::::::::::::::::::::::::::::::            1.   PI(--PVQ)                         , SUBLEVEL REPLACEMENT        
-::::::::::::::::::::::::::::::::            518676   PI(--PVQ)                     , SUBLEVEL REPLACEMENT.  REJEC
+::::::::::::::::::::::::::::::::            521357   PI(--PVQ)                     , SUBLEVEL REPLACEMENT.  REJEC
 ::::::::::::::::::::::::::::::::            2.   -PV(-PIQ)                    *1.01, REPLACEMENT                 
-::::::::::::::::::::::::::::::::            524113   -P                       *2.21, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            526821   -P                       *2.21, DETACHMENT.  REJECTED PROBLE
 ::::::::::::::::::::::::::::::::            3.   -PI(PIQ)                     *2.04, DETACHMENT                  
 ::::::::::::::::::::::::::::::::                                                                                 
 ::::::::::::::::::::::::::::::::                                                                                 
@@ -612,7 +612,7 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 :::::::::::::::::::::::::::::::: TO PROVE                                                                        
 :::::::::::::::::::::::::::::::: *3.24   -(P*-P)                                                                 
 ::::::::::::::::::::::::::::::::            1.   -(-(-PV--P))                      , SUBLEVEL REPLACEMENT        
-::::::::::::::::::::::::::::::::            551687   -(-(-PV--P))                  , SUBLEVEL REPLACEMENT.  REJEC
+::::::::::::::::::::::::::::::::            554540   -(-(-PV--P))                  , SUBLEVEL REPLACEMENT.  REJEC
 ::::::::::::::::::::::::::::::::            2.   -PV--P                       *3.14, DETACHMENT                  
 ::::::::::::::::::::::::::::::::                                                                                 
 ::::::::::::::::::::::::::::::::                                                                                 
@@ -637,8 +637,8 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 :::::::::::::::::::::::::::::::: *4.13   P=--P                                                                   
 ::::::::::::::::::::::::::::::::            1.   (PI--P)*(--PIP)              *4.01, REPLACEMENT                 
 ::::::::::::::::::::::::::::::::            2.   -(-(P=--P))                  *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            565376   P=--P                    *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            566812   (P=--P)V(P=--P)          *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            568330   P=--P                    *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            569768   (P=--P)V(P=--P)          *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            3.   PIP                          *2.12, BACKWARD CHAINING           
 ::::::::::::::::::::::::::::::::                                                                                 
 ::::::::::::::::::::::::::::::::                                                                                 
@@ -663,8 +663,8 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 :::::::::::::::::::::::::::::::: *4.20   P=P                                                                     
 ::::::::::::::::::::::::::::::::            1.   (PIP)*(PIP)                  *4.01, REPLACEMENT                 
 ::::::::::::::::::::::::::::::::            2.   -(-(P=P))                    *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            574890   P=P                      *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            575871   (P=P)V(P=P)              *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            577941   P=P                      *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            578924   (P=P)V(P=P)              *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            3.   --PIP                        *4.13, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::                                                                                 
 ::::::::::::::::::::::::::::::::                                                                                 
@@ -688,38 +688,38 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 :::::::::::::::::::::::::::::::: TO PROVE                                                                        
 :::::::::::::::::::::::::::::::: *4.24   P=(P*P)                                                                 
 ::::::::::::::::::::::::::::::::            1.   P=(-(-PV-P))                      , SUBLEVEL REPLACEMENT        
-::::::::::::::::::::::::::::::::            583421   P=(-(-PV-P))                  , SUBLEVEL REPLACEMENT.  REJEC
+::::::::::::::::::::::::::::::::            586542   P=(-(-PV-P))                  , SUBLEVEL REPLACEMENT.  REJEC
 ::::::::::::::::::::::::::::::::            2.   (PI(P*P))*((P*P)IP)          *4.01, REPLACEMENT                 
 ::::::::::::::::::::::::::::::::            3.   -(-(P=(P*P)))                *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            590362   P=(P*P)                  *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            591731   (P=(P*P))V(P=(P*P))      *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            593510   P=(P*P)                  *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            594881   (P=(P*P))V(P=(P*P))      *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            4.   PI(P*P)                      *4.20, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            5.   --PI(P*P)                    *4.13, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            6.   PI(-(-(P*P)))                *2.14, BACKWARD CHAINING           
-::::::::::::::::::::::::::::::::            599716   PI(P*P)                  *2.08, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            602921   PI(P*P)                  *2.08, BACKWARD CHAINING.  REJEC   
 ::::::::::::::::::::::::::::::::            7.   PI((P*P)V(P*P))              *1.2, BACKWARD CHAINING            
 :::::::::::::::::::::::::::::::: 4.      PI(P*P)                                                                 
 ::::::::::::::::::::::::::::::::            8.   -PV(P*P)                     *1.01, REPLACEMENT                 
-::::::::::::::::::::::::::::::::            607381   -P                       *2.21, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            610631   -P                       *2.21, DETACHMENT.  REJECTED PROBLE
 ::::::::::::::::::::::::::::::::            9.   P*P                          *2.02, DETACHMENT                  
 ::::::::::::::::::::::::::::::::            10.   -(-(PI(P*P)))               *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            610954   PI(P*P)                  *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            612366   (PI(P*P))V(PI(P*P))      *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            614210   PI(P*P)                  *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            615624   (PI(P*P))V(PI(P*P))      *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            11.   (-PIB)I(P*P)                *2.24, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            12.   (PVB)I(P*P)                 *2.20, FORWARD CHAINING            
-::::::::::::::::::::::::::::::::            618809   --PI(P*P)                *2.12, FORWARD CHAINING.  REJEC    
-::::::::::::::::::::::::::::::::            620620   PI(P*P)                  *2.08, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            622101   --PI(P*P)                *2.12, FORWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            623915   PI(P*P)                  *2.08, FORWARD CHAINING.  REJEC    
 ::::::::::::::::::::::::::::::::            13.   (PVP)I(P*P)                 *2.07, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            14.   (BIP)I(P*P)                 *2.02, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            15.   (AVP)I(P*P)                 *1.3, FORWARD CHAINING             
-::::::::::::::::::::::::::::::::            630204   PI(-(-(P*P)))            *2.14, BACKWARD CHAINING.  REJEC   
-::::::::::::::::::::::::::::::::            632108   PI(P*P)                  *2.08, BACKWARD CHAINING.  REJEC   
-::::::::::::::::::::::::::::::::            633542   PI((P*P)V(P*P))          *1.2, BACKWARD CHAINING.  REJEC    
+::::::::::::::::::::::::::::::::            633545   PI(-(-(P*P)))            *2.14, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            635452   PI(P*P)                  *2.08, BACKWARD CHAINING.  REJEC   
+::::::::::::::::::::::::::::::::            636889   PI((P*P)V(P*P))          *1.2, BACKWARD CHAINING.  REJEC    
 :::::::::::::::::::::::::::::::: 9.      P*P                                                                     
-::::::::::::::::::::::::::::::::            635918   -(-PV-P)                 *3.01, REPLACEMENT.  REJECTED P    
+::::::::::::::::::::::::::::::::            639278   -(-PV-P)                 *3.01, REPLACEMENT.  REJECTED P    
 ::::::::::::::::::::::::::::::::            16.   -(-(P*P))                   *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            638241   P*P                      *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            639222   (P*P)V(P*P)              *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            641616   P*P                      *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            642599   (P*P)V(P*P)              *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            17.   PI--P                       *2.14, BACKWARD CHAINING           
 ::::::::::::::::::::::::::::::::                                                                                 
 ::::::::::::::::::::::::::::::::                                                                                 
@@ -748,8 +748,8 @@ WARNING: Cell "M111-9-10" is being added for missing local symbol "9-10"!
 :::::::::::::::::::::::::::::::: *4.25   P=(PVP)                                                                 
 ::::::::::::::::::::::::::::::::            1.   (PI(PVP))*((PVP)IP)          *4.01, REPLACEMENT                 
 ::::::::::::::::::::::::::::::::            2.   -(-(P=(PVP)))                *2.14, DETACHMENT                  
-::::::::::::::::::::::::::::::::            650121   P=(PVP)                  *2.08, DETACHMENT.  REJECTED PROBLE
-::::::::::::::::::::::::::::::::            651490   (P=(PVP))V(P=(PVP))      *1.2, DETACHMENT.  REJECTED PROBLEM
+::::::::::::::::::::::::::::::::            653599   P=(PVP)                  *2.08, DETACHMENT.  REJECTED PROBLE
+::::::::::::::::::::::::::::::::            654970   (P=(PVP))V(P=(PVP))      *1.2, DETACHMENT.  REJECTED PROBLEM
 ::::::::::::::::::::::::::::::::            3.   (P*P)I(PVP)                  *4.24, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::            4.   PI(PVP)                      *4.20, FORWARD CHAINING            
 ::::::::::::::::::::::::::::::::                                                                                 

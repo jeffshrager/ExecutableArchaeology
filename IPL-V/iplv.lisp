@@ -291,7 +291,15 @@
   (let* ((old-head-cell (<== stack-name))
 	 (newval (or newval (cell-symb old-head-cell))))
     ;; Immediately see if we can just smash the 0 in the current head.
-    (if (zero? (cell-symb old-head-cell))
+    ;; [Fixed: only when the stack is really empty, i.e. its head is 0
+    ;; and has no pushed-down cells, and we are not pushing a 0. A 0 can
+    ;; be a real stacked symbol (J186 inputs the character 0 as the
+    ;; symbol 0): it was overwritten by the next push, so "10X1 100 10X2
+    ;; J8" left X1, not 0, on top. Preserving (P=4) a cell holding 0 was
+    ;; lost the same way. See IPLisp/probes/p2-smash.ipl.]
+    (if (and (zero? (cell-symb old-head-cell))
+	     (zero? (cell-link old-head-cell))
+	     (not (and newval (zero? newval))))
 	(progn 
 	  (!! :dr-memory "IPUSHing ~a into the blank stack: ~a" newval stack-name)
 	  (setf (cell-symb old-head-cell) newval))
@@ -417,7 +425,21 @@
 (defun blank80 () (subseq (format nil "~81d" 0) 0 80))
 (defparameter blank80 (Blank80))
 (defun blanks (n) (subseq blank80 0 n))
-(defvar *W24-Line-Buffer* Blank80)
+;;; [Changed: there is one line per symbol that W24 can hold, as in the
+;;; manual: J180 reads "to line 1W24", J155 prints "line 1W24", and the
+;;; scanners and J181-J186 work in "line 1W24". A program can read one line
+;;; and print another by setting W24 (and pointing W25 at a separate column
+;;; term). This was a single buffer for everything, so printing destroyed
+;;; the card being read. With W24 holding 0 (all older programs) there is
+;;; still exactly one line.]
+(defvar *lines* (make-hash-table :test #'equal))
+(defun w24-key ()
+  (let ((c (cell "W24")))
+    (if (and c (not (zero? (cell-symb c)))) (cell-symb c) "0")))
+(defun w24-line ()
+  (or (gethash (w24-key) *lines*) (setf (gethash (w24-key) *lines*) (blank80))))
+(defun (setf w24-line) (v) (setf (gethash (w24-key) *lines*) v))
+(define-symbol-macro *W24-Line-Buffer* (w24-line))
 
 ;;; ===================================================================
 ;;; Debugging Utils
@@ -939,6 +961,9 @@
 ;;; [Added: J155 prints each line after this prefix. The default row of
 ;;; colons marks print lines among traces and other output (run scripts
 ;;; grep for it); set it to "" to print bare lines.]
+(define-condition ipl-halt (condition) ()
+  (:documentation "Signalled by J7 (HALT) before it breaks."))
+
 (defvar *ipl-print-prefix* ":::::::::::::::::::::::::::::::: ")
 
 (defmacro defj (name args explanation &rest forms)
@@ -1015,6 +1040,10 @@
   (defj J7 () "HALT, PROCEED ON GO"
     ;; The computer stops; if started again, it interprets the next
     ;; instruction in sequence. Aka....
+    ;; [Changed: J7 first signals IPL-HALT, so a script that runs a deck
+    ;; can end cleanly when the program halts (IPLisp halts with J7 at the
+    ;; end of its input). With no handler, it breaks as before.]
+    (signal 'ipl-halt)
     (break "J7: Processor halted ... use :C to continue."))
 
   (defj J8 () "RESTORE H0" (ipop "H0")) 
@@ -1034,12 +1063,14 @@
 	(!! :jdeep "             .....In J10 trying to find the value of ~s in ~s!" [0] [1])
 	(!! :jdeep (announce "Find ~a in ~a" [0] [1]))
 	(let* ((list-head (cell [1]))
-	       (dlist-name (cell-symb list-head))
+	       ;; [Fixed: (1) may name a J (a function here, not a cell) or
+	       ;; nothing; it has no description list, so H5-.]
+	       (dlist-name (if (cell? list-head) (cell-symb list-head) "0"))
 	       (target [0]))
 	  (!! :jdeep "             .....In J10 list-head = ~s
                      dlist-name = ~s
                      target = ~s" list-head dlist-name target)
-	  (if (zero? dlist-name)
+	  (if (or (zero? dlist-name) (not (cell? (cell dlist-name))))
 	      (progn (!! :jdeep "             .....In J10 -- no dl, so we're done with H5-") (H5-))
 	      ;; The DL is: dlist-head -> att1 -> val1 -> att2 -> val2 -> "0"
 	      ;; (built by J11-helper). dl-attribute-cell must always be an att-cell.
@@ -1838,6 +1869,28 @@
 	  (ipush "H0" [0])
 	  (numset [0] r)))
 
+  (defj J112 ([0] [1] [2]) "(1) x (2) -> (0)"
+	;; [Added for IPLisp.] "The number (0) is set equal to the low-order
+	;; digits of the product of the numbers (1) and (2). The output (0)
+	;; is the input (0)." (No limit on the digits here.)
+	(let ((r (* (numget [1]) (numget [2]))))
+	  (poph0 3)
+	  (ipush "H0" [0])
+	  (numset [0] r)))
+
+  (defj J113 ([0] [1] [2]) "(1) / (2) -> (0)"
+	;; [Added for IPLisp.] "The number (0) is set equal to the quotient
+	;; of the number (1) divided by the number (2). The output (0) is the
+	;; input (0). If division is integer division, then the remainder is
+	;; the data term, W11." Quotient truncated toward zero, remainder with
+	;; the sign of the dividend (as on a decimal machine).
+	(multiple-value-bind (q r) (truncate (numget [1]) (numget [2]))
+	  (poph0 3)
+	  (ipush "H0" [0])
+	  (numset [0] q)
+	  (unless (cell "W11") (make-cell! :name "W11"))
+	  (numset "W11" r)))
+
   (defj J114 ([0] [1]) "TEST IF (0) = (1)" 
 	;; [Extended for the Heuristic Coder: J114 compares data terms of any
 	;; type, and unlike the other arithmetic tests does not mix types
@@ -1978,7 +2031,8 @@
   (defj J131 ([0]) "TEST IF (0) NAMES A DATA TERM"
 	;; [Added for the Heuristic Coder's U126.] A data term has Q=1.
 	(let ((c (<== [0])))
-	  (if (and c (= 1 (cell-q c))) (H5+) (H5-)))
+	  ;; [Fixed: a J's name (a function here) is not a data term.]
+	  (if (and (cell? c) (= 1 (cell-q c))) (H5+) (H5-)))
 	(poph0 1))
 
   (defj J132 ([0]) "TEST IF (O) IS LOCAL SYMBOL"
@@ -2254,11 +2308,26 @@
 	       (start (max (1- w25p) (- (+ (1- w25p) w30n) 5)))
 	       (end (+ (1- w25p) w30n))
 	       (string (subseq *W24-Line-Buffer* start end)))
-	  ;; WWW Assumes that the target is alpha, which could be wrong in future applications!
-	  (setf (cell-symb (cell [0])) string) 
-	  (W25-set (+ (W25-get) w30n))
-	  ;; [Added: H5 was never set. Blank field -> H5- (term is all blanks).]
-	  (if (string= "" (string-trim " " string)) (H5-) (H5+))
+	  ;; [Fixed: "The data type of input (0) determines the data type of
+	  ;; the output." An integer term (P=0, Q=1) gets the field's digits
+	  ;; ("non-numerical characters are ignored"; a - makes it negative,
+	  ;; an IPLisp extension); no digits clears it to 0 with H5-. Any
+	  ;; other input is made a BCD term (P=2, Q=1). This used to treat
+	  ;; every target as alphanumeric and leave its P and Q alone.
+	  ;; Integer fields are not cut to five columns.]
+	  (let ((target (cell [0])))
+	    (if (and (= 0 (cell-p target)) (= 1 (cell-q target)))
+		(let* ((field (subseq *W24-Line-Buffer* (1- w25p) end))
+		       (digits (remove-if-not #'digit-char-p field)))
+		  (numset [0] (if (string= digits "") 0
+				  (* (if (find #\- field) -1 1) (parse-integer digits))))
+		  (W25-set (+ (W25-get) w30n))
+		  (if (string= digits "") (H5-) (H5+)))
+		(progn
+		  (setf (cell-symb target) string (cell-p target) 2 (cell-q target) 1)
+		  (W25-set (+ (W25-get) w30n))
+		  ;; [Added: H5 was never set. Blank field -> H5- (term is all blanks).]
+		  (if (string= "" (string-trim " " string)) (H5-) (H5+)))))
 	  (!! :jdeep "             .....J182 extracted ~s (~a-~a in ~s) [w25=~a, w30=~a] and jammed it into ~s"
 	      string start end *W24-Line-Buffer* w25p w30n [0])
 	))
@@ -2877,7 +2946,7 @@
   (create-system-cells) ;; See above in storage section
   (H5+) ;; Init H5 +
   (setf (H3-cycles) 0 (cell-p (cell "H3")) 0 (cell-q (cell "H3")) 1) ;; Init H3 Cycle-Counter
-  (setf *W24-Line-Buffer* (Blank80)) ;; Init Read Line buffer
+  (clrhash *lines*) ;; Init the read/print lines
   (w25-init) ;; I/O pointer
   (w26-init) ;; Trap action list (actually ignored, but needed for most complex code to work.)
   (setf *genstack* nil)
@@ -2932,10 +3001,16 @@
 ;;; new arguments. !!! This check isn't a guarantee bcs the use of H0
 ;;; could be indirect.
 
-(defun check-jfn-arglist-for-red-flags*** (args)
+;;; [Changed: the symbol H0 is a legal input to a J that only compares
+;;; symbols. J186 inputs the character H as H0 (the zeroth symbol of region
+;;; H), and IPLisp's reader tests it with J2 and J77.]
+(defparameter *jfns-comparing-symbols-only* '("J2" "J77"))
+
+(defun check-jfn-arglist-for-red-flags*** (args &optional jfn)
   (loop for arg in args
 	if (or (numberp arg)
-	       (string-equal "H0" arg)
+	       (and (string-equal "H0" arg)
+		    (not (member jfn *jfns-comparing-symbols-only* :test #'string-equal)))
 	       (member arg *jfn-arg-traps* :test #'string-equal))
 	do
 	(???)
@@ -2998,7 +3073,8 @@ Primary method runs the interpreter loop.  Analysis layers attach
 			  (check-jfn-arglist-for-red-flags***
 			   (loop for arg in arglist
 				 as val in (getstack "H0" (length arglist))
-				 collect (cell-symb val))))))
+				 collect (cell-symb val))
+			   (gethash fn *jfn->name*)))))
 	   (when *fname-hint* 
 	     (!! :jcalls (format t (if arglist "   .......... Calling ~a [~a]: ~s=~s~%"
 				    "   .......... Calling ~a [~a] (No Args)~*~*~%")
