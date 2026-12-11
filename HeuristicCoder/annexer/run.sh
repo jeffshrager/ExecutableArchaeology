@@ -6,11 +6,11 @@ set -e
 cd "$(dirname "$0")"
 python3 build.py
 cat annexer.card input.txt > annexer-run.card
-sbcl --non-interactive --eval '(compile-file "../../IPL-V/iplv.lisp" :output-file (merge-pathnames "iplv.fasl" (truename ".")))' >/dev/null 2>&1
-sbcl --non-interactive --eval '(load "iplv.fasl")' \
+sbcl --dynamic-space-size 3072 --non-interactive --eval '(compile-file "../../IPL-V/iplv.lisp" :output-file (merge-pathnames "iplv.fasl" (truename ".")))' >/dev/null 2>&1
+sbcl --dynamic-space-size 3072 --non-interactive --eval '(load "iplv.fasl")' \
   --eval '(progn (set-trace-mode :none) (load-ipl "annexer-run.card" :adv-limit 200000))' 2>&1 \
   | sed -n '/^+----.*"9-/,$p' > output.txt
-sbcl --non-interactive --eval '(load "iplv.fasl")' --eval '(progn (set-trace-mode :none)
+sbcl --dynamic-space-size 3072 --non-interactive --eval '(load "iplv.fasl")' --eval '(progn (set-trace-mode :none)
   (load-ipl "annexer-run.card" :adv-limit 200000)
   (labels ((v (obj att)
              (let ((dl (cell-symb (cell obj))))

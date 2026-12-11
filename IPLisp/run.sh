@@ -22,7 +22,10 @@ if [ $# -eq 0 ]; then set -- -; fi
 cat "$DIR/prelude.lsp" "$@" | sed 's/;.*$//' | tr 'a-z' 'A-Z' > "$TMP/lisp.txt"
 awk 'length($0) > 72 { printf "run.sh: warning: line %d is longer than 72 columns: %s\n", NR, $0 > "/dev/stderr" }' "$TMP/lisp.txt"
 cat "$DIR/iplisp.card" "$TMP/lisp.txt" > "$TMP/run.card"
-"$DIR/runipl.sh" "$TMP/run.card" > "$TMP/out.txt" 2>&1 || true
+if ! "$DIR/runipl.sh" "$TMP/run.card" > "$TMP/out.txt" 2>&1; then
+  cat "$TMP/out.txt" >&2
+  exit 1
+fi
 sed 's/ *$//' "$TMP/out.txt" | grep -v '^\*\*\* END (' > "$TMP/clean.txt" || true
 grep '^\*\*\* END (' "$TMP/out.txt" >&2 || true
 if [ -n "$ALL" ]; then cat "$TMP/clean.txt"
