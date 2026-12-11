@@ -2,7 +2,7 @@
 
 See [`IPLisp_guide.md`](IPLisp_guide.md) for the full hacker's guide.
 
-## Background, and why the name is a pun
+## Background
 
 **IPL** (Information Processing Language) was created by Allen Newell,
 Cliff Shaw and Herbert Simon at RAND and Carnegie Tech in 1956 to run the
@@ -22,7 +22,7 @@ Programmer's Manual* 1962). Lisp kept IPL's lists and added S-expressions,
 conditional expressions, lambda, `eval` and garbage collection. By the
 mid-1960s it had largely displaced IPL-V.
 
-**The pun.** IPLisp runs that history backwards. Lisp was invented partly
+**IPLisp is Historical Pun.** IPLisp runs that history backwards. Lisp was invented partly
 to escape writing in IPL, and here IPL hosts a Lisp. The IPL-V interpreter
 is itself written in Common Lisp, a descendant of Lisp 1.5, so an IPLisp
 session is *Lisp 1.5 in IPL-V in Common Lisp*: a Lisp inside its ancestor

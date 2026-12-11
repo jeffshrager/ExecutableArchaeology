@@ -6,7 +6,7 @@ argument in executable form: **IPL-V is, in effect, the machine language of
 an early list-processing machine, and a Lisp falls out of it with very little
 code.**
 
-## Background: IPL, Lisp, and the pun
+## Background
 
 ### IPL
 
@@ -64,14 +64,14 @@ erasure. McCarthy's own account is "History of Lisp" (1978). Even the names
 from IPL. By the mid-1960s Lisp had largely replaced IPL-V, even for most
 AI work, and IPL-V survived mainly in the Carnegie group's programs.
 
-### Why IPLisp is a pun
+### IPLisp is a historical pun
 
-The name is just IPL + Lisp, but the project runs history backwards. Lisp
-was invented in large part to get *away* from writing list processing in
-IPL. IPLisp writes a Lisp *in* IPL: the parent language hosts its own
-child. And the IPL-V interpreter it runs on, `../IPL-V/iplv.lisp`, is
-itself written in Common Lisp, the descendant of Lisp 1.5. So a session of
-IPLisp is
+The name is just IPL + Lisp, but the project also runs history
+backwards. Lisp was invented in large part to get *away* from writing
+list processing in IPL. IPLisp writes a Lisp *in* IPL: the parent
+language hosts its own child. And the IPL-V interpreter it runs on,
+`../IPL-V/iplv.lisp`, is itself written in Common Lisp, the descendant
+of Lisp 1.5. So a session of IPLisp is
 
 ```
 Lisp 1.5  (IPLisp, 1962 language)
