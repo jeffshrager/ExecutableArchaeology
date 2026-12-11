@@ -119,7 +119,7 @@ def fasl():
     if FASL is None:
         FASL = os.path.join(OUT, 'iplv.fasl')
         os.makedirs(OUT, exist_ok=True)
-        subprocess.run(['sbcl', '--non-interactive', '--eval',
+        subprocess.run(['sbcl', '--dynamic-space-size', '3072', '--non-interactive', '--eval',
                         '(compile-file "%s" :output-file "%s")'
                         % (os.path.join(IPLV, 'iplv.lisp'), FASL)],
                        capture_output=True, text=True, check=True)
@@ -130,7 +130,7 @@ def run_small(name, accept):
     problems = []
     for deck, golden, expect in SMALL[name]:
         r = subprocess.run(
-            ['sbcl', '--non-interactive', '--eval', '(load "%s")' % fasl(), '--eval',
+            ['sbcl', '--dynamic-space-size', '3072', '--non-interactive', '--eval', '(load "%s")' % fasl(), '--eval',
              '(progn (set-trace-mode :none) (load-ipl "%s" :adv-limit 10000000))'
              % os.path.join(TESTS, deck)],
             capture_output=True, text=True, timeout=600)
