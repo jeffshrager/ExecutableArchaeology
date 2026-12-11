@@ -6,15 +6,97 @@ argument in executable form: **IPL-V is, in effect, the machine language of
 an early list-processing machine, and a Lisp falls out of it with very little
 code.**
 
-So the Lisp is not built on an emulated conventional machine; a Lisp running on a simulated
-PDP-1 would show nothing about IPL-V. Each Lisp 1.5 concept is carried
-by the IPL-V facility that already does that job. Lisp lists are IPL lists.
-Property lists are description lists. Variables are push-down storage cells.
-The pushdown list is H0, and truth values are H5. Most of IPLisp is a direct
-use of J-functions that Newell, Shaw and Simon defined in the 1950s for quite
-different programs (the Logic Theorist, GPS, EPAM). The places where the
-mapping does *not* work are just as informative, and they are collected in
+## Background: IPL, Lisp, and the pun
+
+### IPL
+
+IPL, the *Information Processing Language*, was created by Allen Newell,
+J. C. (Cliff) Shaw and Herbert Simon at the RAND Corporation and Carnegie
+Institute of Technology, starting in 1956. They needed it for the Logic
+Theorist, the first program written to do something that looked like
+thinking: it proved theorems from *Principia Mathematica*. IPL-I was a
+design on paper. IPL-II ran the Logic Theorist on RAND's JOHNNIAC in 1956.
+IPL-III and IPL-IV followed. IPL-V, designed around 1958, was the first
+version meant to be portable. It was implemented on the IBM 650, 704,
+709/7090 and 1620 and on several other machines. Its manual (Newell, ed.)
+appeared in 1961, with a second edition in 1964. IPL-V carried most of the
+early symbolic AI work at RAND and Carnegie: GPS, EPAM, the NSS chess
+program, Simon's Heuristic Coder, and others.
+
+IPL introduced most of the ideas that we now think of as list processing:
+
+- memory as **linked lists** of cells, not fixed arrays;
+- an **available-space list** that cells are taken from and returned to;
+- **push-down stacks**, including one per storage cell;
+- **recursive subroutines**, which those stacks make possible;
+- **description lists**, attribute/value pairs attached to a list (the
+  ancestor of the property list);
+- **generators**, routines that apply a subprocess to each element of a
+  structure.
+
+What IPL did not have was a notation. An IPL-V program is a column of
+`PQ SYMB LINK` instructions on punched cards. In effect it is an assembly
+language for an imaginary list-processing computer that the interpreter
+simulates.
+
+### Lisp
+
+John McCarthy saw the Logic Theorist and IPL at the 1956 Dartmouth summer
+research project on artificial intelligence. He took up list processing
+but did not want to write it in an assembly-like language. He first tried
+embedding list operations in FORTRAN: FLPL, the FORTRAN List Processing
+Language, written by Herbert Gelernter and Carl Gerberich at IBM for
+Gelernter's geometry theorem prover, with McCarthy advising. FORTRAN had no
+recursion and no conditional expressions, so in 1958 at MIT McCarthy began
+Lisp. He described it in 1960 in "Recursive Functions of Symbolic
+Expressions and Their Computation by Machine, Part I" (CACM). Steve Russell
+noticed that the paper's universal function `eval` could be hand-compiled
+into IBM 704 code, and that gave the first Lisp interpreter. The *LISP 1.5
+Programmer's Manual* (McCarthy, Abrahams, Edwards, Hart and Levin, 1962)
+fixed the language that IPLisp follows.
+
+Lisp kept IPL's central idea, symbolic data held in linked lists, and put
+on top of it things IPL lacked: an algebraic notation (S-expressions),
+conditional expressions, Church's lambda notation, `eval` as a function in
+the language itself, and garbage collection in place of IPL's explicit
+erasure. McCarthy's own account is "History of Lisp" (1978). Even the names
+`CAR` and `CDR` come from the IBM 704's address and decrement fields, not
+from IPL. By the mid-1960s Lisp had largely replaced IPL-V, even for most
+AI work, and IPL-V survived mainly in the Carnegie group's programs.
+
+### Why IPLisp is a pun
+
+The name is just IPL + Lisp, but the project runs history backwards. Lisp
+was invented in large part to get *away* from writing list processing in
+IPL. IPLisp writes a Lisp *in* IPL: the parent language hosts its own
+child. And the IPL-V interpreter it runs on, `../IPL-V/iplv.lisp`, is
+itself written in Common Lisp, the descendant of Lisp 1.5. So a session of
+IPLisp is
+
+```
+Lisp 1.5  (IPLisp, 1962 language)
+  running in IPL-V  (Newell, Shaw & Simon, 1958-64)
+    running in Common Lisp  (iplv.lisp)
+```
+
+That is a Lisp inside its own ancestor inside its own descendant.
+
+The joke also has a serious point, which is the thesis of this guide. If
+IPL-V is the assembly language of a list-processing machine, then Lisp 1.5
+should be a *thin* layer over it, and it is. That is why the Lisp is not
+built on an emulated conventional machine: a Lisp running on a simulated
+PDP-1 would show nothing about IPL-V. Instead, each Lisp 1.5 concept is
+carried by the IPL-V facility that already does that job. Lisp lists are
+IPL lists. Property lists are description lists. Variables are push-down
+storage cells. The pushdown list is H0, and truth values are H5. Most of
+IPLisp is a direct use of J-functions that Newell, Shaw and Simon defined
+in the 1950s for quite different programs (the Logic Theorist, GPS, EPAM),
+before Lisp existed. The places where the mapping breaks (no dotted pairs,
+no garbage collection) are just as informative, and they are mostly the
+places where McCarthy changed the design. They are collected in
 [Where IPL-V and Lisp part company](#where-ipl-v-and-lisp-part-company).
+
+---
 
 Contents:
 

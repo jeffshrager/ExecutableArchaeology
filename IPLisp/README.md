@@ -2,6 +2,38 @@
 
 See [`IPLisp_guide.md`](IPLisp_guide.md) for the full hacker's guide.
 
+## Background, and why the name is a pun
+
+**IPL** (Information Processing Language) was created by Allen Newell,
+Cliff Shaw and Herbert Simon at RAND and Carnegie Tech in 1956 to run the
+Logic Theorist. It introduced linked lists, the available-space list,
+push-down stacks, recursive subroutines, description lists and generators.
+**IPL-V** (about 1958; manuals 1961 and 1964) was the portable version. It ran
+on the IBM 650, 704, 7090, 1620 and other machines, and carried GPS, EPAM
+and most early symbolic AI at RAND and Carnegie. An IPL-V program is an
+assembly-like column of `PQ SYMB LINK` instructions for an imaginary
+list-processing computer.
+
+**Lisp** came out of it. John McCarthy saw IPL at the 1956 Dartmouth AI
+summer project. He wanted list processing in a mathematical notation, not
+in assembly code. After trying list processing inside FORTRAN (FLPL, at
+IBM), he began Lisp at MIT in 1958 (CACM paper 1960; *LISP 1.5
+Programmer's Manual* 1962). Lisp kept IPL's lists and added S-expressions,
+conditional expressions, lambda, `eval` and garbage collection. By the
+mid-1960s it had largely displaced IPL-V.
+
+**The pun.** IPLisp runs that history backwards. Lisp was invented partly
+to escape writing in IPL, and here IPL hosts a Lisp. The IPL-V interpreter
+is itself written in Common Lisp, a descendant of Lisp 1.5, so an IPLisp
+session is *Lisp 1.5 in IPL-V in Common Lisp*: a Lisp inside its ancestor
+inside its descendant. The serious point is that the layer is thin. Most of
+Lisp 1.5 maps directly onto IPL-V facilities that were there before Lisp
+existed, and where the mapping breaks (dotted pairs, garbage collection) is
+mostly where McCarthy changed the design. The guide's
+[Background](IPLisp_guide.md#background-ipl-lisp-and-the-pun) section has more.
+
+## How it works
+
 IPLisp is a small Lisp 1.5 written in IPL-V. It runs on the Common Lisp
 IPL-V interpreter in `../IPL-V/iplv.lisp`. The point is that IPL-V
 (Newell, Shaw and Simon, 1956-64) is in effect the machine language of a
